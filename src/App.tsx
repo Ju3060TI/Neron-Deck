@@ -8,6 +8,7 @@ import ChatPage from '@/features/chat/ChatPage';
 import GamesPage from '@/features/games/GamesPage';
 import SettingsPage from '@/features/settings/SettingsPage';
 import DevLab from '@/features/devlab/DevLab';
+import DeckView from '@/neron-deck/ui/DeckView';
 
 function ProtectedRoutes() {
   const { session, loading } = useAuth();
@@ -31,6 +32,7 @@ function ProtectedRoutes() {
         <Route path="/chat" element={<ChatPage />} />
         <Route path="/games" element={<GamesPage />} />
         <Route path="/devlab" element={<DevLab />} />
+        <Route path="/deck" element={<DeckView />} />
         <Route path="/settings" element={<SettingsPage />} />
       </Route>
     </Routes>
