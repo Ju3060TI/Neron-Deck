@@ -2,31 +2,30 @@
 
 ## Product intent & audience
 
-- Project "Neron-Deck": actual purpose unresolved. Name suggests a card/deck-based UI system (user's working guess), but the workspace already contains a full "Neron-Deck" app described in its README as a desktop-OS concept (Vault, Agents, Chat, Games).
-- Current deliverable: an honest, runnable scaffold (no invented business logic) making missing info visible. Audience: the developer, pending a real spec.
+- Project "Neron-Deck": now reinterpreted as a "Deck" dashboard module for the pre-existing Neron-Deck desktop-OS app (Vault, Agents, Chat, Games) — dashboard meaning is user-decided, no longer just a guess.
+- Deck = layout container of panels; Panel = widget slot (Vault, Agents, Chat, Games) with widget type, route, and grid width. Explicitly not a card game.
+- Current deliverable: honest, runnable scaffold making missing info visible; audience: the developer, pending a real spec.
 
 ## Brand personality & voice
 
-- "Honest scaffold" ethos: explicit placeholder markers over hallucinated features; all placeholder files carry `// TODO: replace with real Neron-Deck spec`.
-- README follows a KNOWN / ASSUMED / MISSING / Open questions structure to surface uncertainty.
-- No Minecraft/TextureGenerator code (belongs to unrelated project MaJuTiKi / Hollow Creek).
+- "Honest scaffold" ethos: explicit placeholder markers over hallucinated features; files carry `// TODO: replace with real Neron-Deck spec`.
+- README/SPEC follow a KNOWN / ASSUMED / MISSING / Open questions structure; "dashboard" interpretation is marked as assumed, not confirmed.
+- No Minecraft/TextureGenerator code (unrelated project MaJuTiKi / Hollow Creek).
 
 ## Visual design & UX direction
 
-- `DeckView` is a deliberately generic placeholder card view: shuffle, draw, reset actions.
-- Scaffold is reachable via a nav item explicitly labeled „Deck (Platzhalter)" so placeholder status is visible in the UI.
+- `DeckView` renders a panel grid: the four app areas (Vault, Agents, Chat, Games) appear as clickable tiles linking to their pages; panels removable via an X button.
 - No bespoke visual design yet; follows the default React + Tailwind + lucide-react stack.
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React + TypeScript + Zustand; no external APIs, no auth, no database (deliberate constraint until spec exists).
-- Scaffold placed as isolated module under `src/neron-deck/` to avoid overwriting the existing full Neron-Deck app already in the workspace; wired in via a route/nav entry.
-- Module layout: `deck/` (Card, Deck, Stack, Shuffle, Draw — Fisher–Yates), `state/useDeckStore.ts` (Zustand), `ui/DeckView.tsx`, `types/index.ts` (Card, Deck, Stack, GameState with unknown fields marked TODO).
+- Stack: Vite + React + TypeScript + Zustand; no external APIs, no auth, no database until spec exists.
+- Isolated module under `src/neron-deck/`, wired in via nav/route; existing desktop-OS app untouched.
+- Model updated per user decision: card-game logic fully removed (Card, Deck, Stack, Shuffle, Draw deleted). New layout model: `layout/Panel.ts` and `layout/DeckLayout.ts` (add/remove/move panels), `state/useDeckStore.ts` (Zustand), `types/index.ts` with unknown fields marked TODO.
 - `SPEC.md` template with empty sections: Purpose, Users, Core Entities, Flows, Data Model, API, Non-functional requirements.
-- Existing workspace README (desktop-OS concept) intentionally left untouched.
 
 ## Open questions & assumptions
 
-- Is "Deck" actually a card/deck system, or is the desktop-OS concept in the existing app the real product?
-- How should the generic scaffold relate to the pre-existing Neron-Deck app (merge, replace, or stay separate)?
-- Unknown: real requirements, architecture, data model, API, persistence — all pending a genuine spec; `.bolt/prompt` global instructions also apply.
+- Dashboard interpretation is user-directed (not inferred); confirm it aligns with the existing desktop-OS app's vision.
+- How the dashboard module should relate to the pre-existing app long-term (merge, replace, or stay separate).
+- Unknown: real requirements, data model, API, persistence — all pending a genuine spec; `.bolt/prompt` global instructions also apply.

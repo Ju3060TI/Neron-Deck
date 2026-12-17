@@ -1,43 +1,29 @@
 // TODO: replace with real Neron-Deck spec
 
 import { create } from 'zustand';
-import type { Card, GameState } from '@/neron-deck/types';
-import { shuffleDeck } from '@/neron-deck/deck/Shuffle';
-import { draw } from '@/neron-deck/deck/Draw';
+import type { DeckLayout, Panel } from '@/neron-deck/types';
+import { addPanel, removePanel, movePanel } from '@/neron-deck/layout/DeckLayout';
 
-interface DeckStore extends GameState {
-  setDeck: (cards: Card[]) => void;
-  shuffle: () => void;
-  drawCard: () => void;
+interface DeckStore {
+  layout: DeckLayout | null;
+  setLayout: (layout: DeckLayout) => void;
+  addPanel: (panel: Panel) => void;
+  removePanel: (panelId: string) => void;
+  movePanel: (panelId: string, toIndex: number) => void;
   reset: () => void;
 }
 
 // Placeholder state — awaiting real Neron-Deck spec
-const initialState: GameState = {
-  deck: null,
-  stacks: [],
-  drawn: [],
-};
+const initialState: DeckLayout | null = null;
 
 export const useDeckStore = create<DeckStore>((set) => ({
-  ...initialState,
-  setDeck: (cards) =>
-    set({
-      deck: { id: 'placeholder', name: 'Platzhalter-Deck', cards },
-      drawn: [],
-    }),
-  shuffle: () =>
-    set((state) =>
-      state.deck ? { deck: { ...state.deck, cards: shuffleDeck(state.deck.cards) }, drawn: [] } : state
-    ),
-  drawCard: () =>
-    set((state) => {
-      if (!state.deck || state.deck.cards.length === 0) return state;
-      const result = draw(state.deck.cards, 1);
-      return {
-        deck: { ...state.deck, cards: result.remaining },
-        drawn: [...state.drawn, ...result.drawn],
-      };
-    }),
-  reset: () => set({ ...initialState }),
+  layout: initialState,
+  setLayout: (layout) => set({ layout }),
+  addPanel: (panel) =>
+    set((state) => (state.layout ? { layout: addPanel(state.layout, panel) } : state)),
+  removePanel: (panelId) =>
+    set((state) => (state.layout ? { layout: removePanel(state.layout, panelId) } : state)),
+  movePanel: (panelId, toIndex) =>
+    set((state) => (state.layout ? { layout: movePanel(state.layout, panelId, toIndex) } : state)),
+  reset: () => set({ layout: initialState }),
 }));

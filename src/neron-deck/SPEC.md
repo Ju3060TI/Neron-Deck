@@ -14,11 +14,11 @@
 
 ## Core Entities
 
-<!-- TODO: Welche Entities gibt es (Karte, Deck, Stapel, …) und ihre Felder? -->
+<!-- TODO: Welche Entities gibt es (Panel, DeckLayout, Widgets, …) und ihre Felder? -->
 
 ## Flows
 
-<!-- TODO: Welche Abläufe gibt es (Deck erstellen, mischen, ziehen, …)? -->
+<!-- TODO: Welche Abläufe gibt es (Layout bearbeiten, Panels hinzufügen/verschieben, …)? -->
 
 ## Data Model
 

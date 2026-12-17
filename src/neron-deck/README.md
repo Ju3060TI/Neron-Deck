@@ -1,4 +1,4 @@
-# neron-deck — Scaffold (Platzhalter)
+# neron-deck — Dashboard-Modul (Platzhalter)
 
 > **Status: Platzhalter – awaiting real spec.** This module is a deliberately generic
 > scaffold. Nothing here reflects a real product; every file is marked
@@ -8,14 +8,17 @@
 
 - Der Projektname: **Neron-Deck** (auch als „Neron-Deck-Bolt", „Neron Deck Code
   Analyse", „Neron OS", „NERON Kurzfassung" in alten Chat-Titeln).
+- Die bestehende App in diesem Workspace umfasst die Bereiche **Vault, Agents, Chat,
+  Games** (Desktop-OS-Konzept, siehe Haupt-README).
 - Keine weiteren Inhalte — der Chat-Export enthielt nur Titel, keine Specs, kein Code,
   keine Anforderungen.
 
 ## Was ANGENOMMEN wird (unbestätigt)
 
-- „Deck" deutet auf ein **Karten-/Deck-basiertes UI-System** hin (reine Namens-Vermutung).
+- „Deck" wird als **Dashboard-Modul** gelesen: ein Layout-Container (Deck) aus
+  **Panels** (Widget-Slots für Vault, Agents, Chat, Games …). KEIN Kartenspiel.
 - Tech-Stack: **React + Vite + TypeScript + Zustand** (Wahl des Scaffold-Erstellers).
-- Entitäten: `Deck`, `Card`, `Stack`, Shuffle/Draw als Basisoperationen.
+- Entitäten: `DeckLayout`, `Panel`; Operationen: add/remove/move Panel.
 
 ## Was FEHLT
 
@@ -42,17 +45,14 @@
 ```
 src/neron-deck/
 ├── types/
-│   └── index.ts          # Card, Deck, Stack, GameState interfaces
-├── deck/
-│   ├── Card.ts           # createCard
-│   ├── Deck.ts           # createDeck, cardCount, createStack
-│   ├── Stack.ts          # pushToStack, popFromStack
-│   ├── Shuffle.ts        # shuffle, shuffleDeck
-│   └── Draw.ts           # draw
+│   └── index.ts          # Panel, DeckLayout, WidgetKind interfaces
+├── layout/
+│   ├── Panel.ts          # createPanel
+│   └── DeckLayout.ts     # createDeckLayout, addPanel, removePanel, movePanel
 ├── state/
-│   └── useDeckStore.ts   # Zustand store (setDeck, shuffle, drawCard, reset)
+│   └── useDeckStore.ts   # Zustand store (setLayout, addPanel, removePanel, movePanel, reset)
 └── ui/
-    └── DeckView.tsx      # Platzhalter-Render der Karten
+    └── DeckView.tsx      # Platzhalter-Render der Panels
 ```
 
 Nicht enthalten (absichtlich): Minecraft-/TextureGenerator-Code (gehört zu MaJuTiKi /

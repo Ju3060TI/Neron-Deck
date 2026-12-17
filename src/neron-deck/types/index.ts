@@ -1,29 +1,23 @@
 // TODO: replace with real Neron-Deck spec
 
-export interface Card {
+/** Widget slots known to the existing Neron-Deck app. */
+export type WidgetKind = 'vault' | 'agents' | 'chat' | 'games' | 'custom';
+
+export interface Panel {
   id: string;
   title: string;
-  description: string | null;
-  // TODO: replace with real Neron-Deck spec — real card fields unknown
+  widget: WidgetKind;
+  /** Route of the existing feature this panel links to ('custom' = none yet). */
+  route: string | null;
+  /** Grid width in columns (1–4). Real layout semantics unknown. */
+  span: 1 | 2 | 3 | 4;
+  // TODO: replace with real Neron-Deck spec — real panel fields unknown
 }
 
-export interface Deck {
+/** A Deck is a layout container of panels (a dashboard), NOT a card deck. */
+export interface DeckLayout {
   id: string;
   name: string;
-  cards: Card[];
-  // TODO: replace with real Neron-Deck spec — real deck fields unknown
-}
-
-export interface Stack {
-  id: string;
-  label: string;
-  cards: Card[];
-  // TODO: replace with real Neron-Deck spec — e.g. draw pile, discard pile
-}
-
-export interface GameState {
-  deck: Deck | null;
-  stacks: Stack[];
-  drawn: Card[];
-  // TODO: replace with real Neron-Deck spec — real game state shape unknown
+  panels: Panel[];
+  // TODO: replace with real Neron-Deck spec — e.g. columns, theme, persistence
 }
