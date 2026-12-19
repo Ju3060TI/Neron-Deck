@@ -11,9 +11,14 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
+    "@gameguild/emception-browser": "^4.5.2",
+    "@live-codes/blazor-wasm": "^0.1.1",
+    "@live-codes/rust-wasm": "^0.3.0",
     "@supabase/supabase-js": "^2.57.4",
     "@types/react-syntax-highlighter": "^15.5.13",
+    "glslang-wasm": "^1.2.1",
     "lucide-react": "^0.446.0",
+    "monaco-editor": "^0.58.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-force-graph-2d": "^1.27.0",
